@@ -1,0 +1,38 @@
+<Solution>
+  <Folder Name="/#solution-items/">
+    <File Path=".dockerignore" />
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="LICENSE" />
+    <File Path="POC.Grpc.slnLaunch" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/.github/" />
+  <Folder Name="/.github/workflows/">
+    <File Path=".github/workflows/build_and_test.yml" />
+  </Folder>
+  <Folder Name="/docs/" />
+  <Folder Name="/docs/guides/">
+    <File Path="docs/guides/dependencies.md" />
+    <File Path="docs/guides/getting-started.md" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/server/">
+    <Project Path="src/server/POC.Grpc.Api.Application/POC.Grpc.Api.Application.csproj" />
+    <Project Path="src/server/POC.Grpc.Client.Lib/POC.Grpc.Client.Lib.csproj" />
+  </Folder>
+  <Folder Name="/src/webApp/">
+    <Project Path="src/webApp/POC.Grpc.App.Application/POC.Grpc.App.Application.csproj" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Test.E2E/Test.E2E.csproj" />
+    <Project Path="test/Test.Integration/Test.Integration.csproj" />
+    <Project Path="test/Test.Unit/Test.Unit.csproj" />
+  </Folder>
+  <Folder Name="/tools/" />
+  <Folder Name="/tools/postman/">
+    <File Path="tools/postman/POC.Grpc - Rest.postman_collection.json" />
+    <File Path="tools/postman/POC.Grpc.postman_environment.json" />
+  </Folder>
+</Solution>

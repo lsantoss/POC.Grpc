@@ -1,0 +1,32 @@
+[
+  {
+    "Name": "Project",
+    "Projects": [
+      {
+        "Path": "src\\server\\POC.Grpc.Api.Application\\POC.Grpc.Api.Application.csproj",
+        "Action": "Start",
+        "DebugTarget": "Project"
+      },
+      {
+        "Path": "src\\webApp\\POC.Grpc.App.Application\\POC.Grpc.App.Application.csproj",
+        "Action": "Start",
+        "DebugTarget": "Project"
+      }
+    ]
+  },
+  {
+    "Name": "Docker",
+    "Projects": [
+      {
+        "Path": "src\\server\\POC.Grpc.Api.Application\\POC.Grpc.Api.Application.csproj",
+        "Action": "Start",
+        "DebugTarget": "Docker"
+      },
+      {
+        "Path": "src\\webApp\\POC.Grpc.App.Application\\POC.Grpc.App.Application.csproj",
+        "Action": "Start",
+        "DebugTarget": "Docker"
+      }
+    ]
+  }
+]

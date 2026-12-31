@@ -1,0 +1,119 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/POC.Grpc.slnx",
+        "--configuration",
+        "Debug"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "docker-build: api",
+      "type": "docker-build",
+      "dependsOn": [
+        "build"
+      ],
+      "platform": "netCore",
+      "dockerBuild": {
+        "context": "${workspaceFolder}",
+        "dockerfile": "${workspaceFolder}/src/server/POC.Grpc.Api.Application/Dockerfile",
+        "target": "base",
+        "tag": "poc-grpc-api:dev"
+      },
+      "netCore": {
+        "appProject": "${workspaceFolder}/src/server/POC.Grpc.Api.Application/POC.Grpc.Api.Application.csproj"
+      }
+    },
+    {
+      "label": "docker-run: api",
+      "type": "docker-run",
+      "dependsOn": [
+        "docker-build: api"
+      ],
+      "platform": "netCore",
+      "dockerRun": {
+        "image": "poc-grpc-api:dev",
+        "containerName": "poc-grpc-api-dev",
+        "env": {
+          "HTTP1_PORT": "8090",
+          "HTTP2_PORT": "8080"
+        },
+        "ports": [
+          {
+            "hostPort": 5002,
+            "containerPort": 8090
+          },
+          {
+            "hostPort": 5003,
+            "containerPort": 8080
+          }
+        ]
+      },
+      "netCore": {
+        "appProject": "${workspaceFolder}/src/server/POC.Grpc.Api.Application/POC.Grpc.Api.Application.csproj",
+        "enableDebugging": true,
+        "configureSsl": false
+      }
+    },
+    {
+      "label": "docker-build: app",
+      "type": "docker-build",
+      "dependsOn": [
+        "build"
+      ],
+      "platform": "netCore",
+      "dockerBuild": {
+        "context": "${workspaceFolder}",
+        "dockerfile": "${workspaceFolder}/src/webApp/POC.Grpc.App.Application/Dockerfile",
+        "target": "base",
+        "tag": "poc-grpc-app:dev"
+      },
+      "netCore": {
+        "appProject": "${workspaceFolder}/src/webApp/POC.Grpc.App.Application/POC.Grpc.App.Application.csproj"
+      }
+    },
+    {
+      "label": "docker-run: app",
+      "type": "docker-run",
+      "dependsOn": [
+        "docker-build: app"
+      ],
+      "platform": "netCore",
+      "dockerRun": {
+        "image": "poc-grpc-app:dev",
+        "containerName": "poc-grpc-app-dev",
+        "env": {
+          "ASPNETCORE_HTTP_PORTS": "8080",
+          "ASPNETCORE_HTTPS_PORTS": "8081",
+          "ASPNETCORE_HTTPS_PORT": "5001",
+          "GrpcApiUrl": "http://host.docker.internal:5003"
+        },
+        "ports": [
+          {
+            "hostPort": 5000,
+            "containerPort": 8080
+          },
+          {
+            "hostPort": 5001,
+            "containerPort": 8081
+          }
+        ]
+      },
+      "netCore": {
+        "appProject": "${workspaceFolder}/src/webApp/POC.Grpc.App.Application/POC.Grpc.App.Application.csproj",
+        "enableDebugging": true,
+        "configureSsl": true
+      }
+    }
+  ]
+}
