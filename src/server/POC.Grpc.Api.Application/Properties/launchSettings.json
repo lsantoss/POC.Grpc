@@ -1,0 +1,29 @@
+{
+  "profiles": {
+    "Project": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "launchUrl": "index.html",
+      "applicationUrl": "http://localhost:5002",
+      "dotnetRunMessages": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "HTTP1_PORT": "5002",
+        "HTTP2_PORT": "5003"
+      }
+    },
+    "Docker": {
+      "commandName": "Docker",
+      "launchBrowser": true,
+      "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}/index.html",
+      "httpPort": 5002,
+      "useSSL": false,
+      "containerRunArguments": "-p 5003:8080",
+      "environmentVariables": {
+        "ASPNETCORE_HTTP_PORTS": "8090",
+        "HTTP1_PORT": "8090",
+        "HTTP2_PORT": "8080"
+      }
+    }
+  }
+}

@@ -1,0 +1,83 @@
+html {
+    position: relative;
+    min-height: 100%;
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+a.navbar-brand {
+    white-space: normal;
+    text-align: center;
+    word-break: break-all;
+}
+
+.box-shadow {
+    box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+}
+
+td {
+    vertical-align: middle;
+}
+
+.form-control.input-validation-error {
+    border-color: var(--bs-form-invalid-border-color);
+}
+
+.form-control.input-validation-error:focus {
+    box-shadow: 0 0 0 .25rem rgba(var(--bs-danger-rgb), .25);
+}
+
+.toast {
+    cursor: pointer;
+}
+
+.toast-body {
+    display: grid;
+    gap: .5rem;
+}
+
+.toast-message {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.toast-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.toast-progress {
+    height: 4px;
+    background-color: currentColor;
+    opacity: .5;
+    transform-origin: left;
+}
+
+.toast.show:not(.showing, :hover, :focus-within) .toast-progress {
+    animation: toast-progress var(--toast-duration) linear forwards;
+}
+
+@keyframes toast-progress {
+    to {
+        transform: scaleX(0);
+    }
+}
