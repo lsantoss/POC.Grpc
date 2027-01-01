@@ -65,11 +65,22 @@ To use other ports, set `HTTP1_PORT` and `HTTP2_PORT` in the API, and the gRPC a
 
 ### First run on a new machine
 
+#### Windows
+
 Trust the HTTPS development certificate and create the folder that Docker reads it from:
 
 ```powershell
 dotnet dev-certs https --trust
 New-Item -ItemType Directory -Force "$env:APPDATA\ASP.NET\Https"
+```
+
+#### Linux
+
+Trust the HTTPS development certificate and create the folder that Docker reads it from. Depending on the distribution, the browser may still display a warning:
+
+```bash
+dotnet dev-certs https --trust
+mkdir -p ~/.aspnet/https
 ```
 
 ### Running
@@ -100,6 +111,14 @@ The `tools/postman` folder has a Postman environment with the addresses of the A
 ```powershell
 dotnet build
 powershell -ExecutionPolicy Bypass -File test/Test.E2E/bin/Debug/net11.0/playwright.ps1 install --only-shell chromium
+```
+
+On Linux, which has no `powershell`, replace the second command with the installer used by the script. It also installs the packages that the browser needs:
+
+```bash
+cd test/Test.E2E/bin/Debug/net11.0/.playwright
+./node/linux-x64/node package/cli.js install --with-deps --only-shell chromium
+cd -
 ```
 
 **2.** Run the unit, integration and E2E tests:
